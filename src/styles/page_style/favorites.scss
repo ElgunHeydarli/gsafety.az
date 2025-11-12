@@ -1,0 +1,146 @@
+@use '../mix.scss' as *;
+.fav-page {
+  width: 100%;
+  background-color: #ffffff;
+  @include flexStart();
+  .hero-fav-wrapper {
+    width: 100%;
+    width: 100%;
+    height: 330px;
+    background-color: transparent;
+    background-size: cover;
+    position: relative;
+    background-repeat: no-repeat;
+    background-position: top;
+    .hero-fav {
+      width: 100%;
+      height: 100%;
+      max-width: calc(1360px + 80px);
+      margin: 0 auto;
+      position: relative;
+      flex-direction: column;
+      @include flex();
+      @include Header();
+      .text-container {
+        width: 100%;
+        max-width: 600px;
+        margin: 160px auto auto auto;
+        @include flex();
+        flex-direction: column;
+        z-index: 1;
+        .page-title-fav {
+          color: #ffffff;
+          font-weight: 700;
+          font-family: 'Host Grotesk', sans-serif;
+          font-size: 35px;
+          line-height: normal;
+          text-align: center;
+          max-width: 300px;
+          width: 100%;
+        }
+      }
+    }
+    &::after {
+      content: '';
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      background: #00000080;
+    }
+  }
+  .container-fav {
+    width: 100%;
+    padding: 80px 40px;
+    max-width: 1360px;
+    margin: 0 auto;
+    @include flexStart();
+    gap: 60px;
+    .top-sorted-area {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      .sort {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 20px;
+        p {
+          color: #706f6f;
+          font-weight: 600;
+          font-size: 16px;
+          text-align: left;
+        }
+        select {
+          width: 100%;
+          max-width: 285px;
+          background: #fcfcfc;
+          border-radius: 5px;
+          border: 0.5px solid #ededed;
+          color: #c9c0c0;
+          font-weight: 400;
+          font-size: 14px;
+          transition: 150ms ease;
+          cursor: pointer;
+          appearance: none;
+          padding: 10px;
+          background-image: url('/drop.svg');
+          background-repeat: no-repeat;
+          background-size: 24px;
+          background-position: 95.5%;
+          &:focus {
+            color: black;
+            cursor: default;
+            border: 0.5px solid $hoverColor;
+          }
+        }
+      }
+      .change-design {
+        background: #fcfcfc;
+        border-radius: 5px;
+        border: 0.5px solid #ededed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 27px;
+        padding: 10px;
+        user-select: none;
+        span {
+          @include flex();
+          .grid,
+          .list {
+            color: #b3aaaa;
+            font-size: 21px;
+            cursor: pointer;
+            transition: 100ms ease;
+            &:hover {
+              transform: scale(1.05);
+            }
+            &:active {
+              transform: scale(0.95);
+            }
+          }
+          &.active {
+            .grid,
+            .list {
+              color: $hoverColor;
+              cursor: auto;
+            }
+          }
+        }
+      }
+    }
+    .grid-fav {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      justify-items: flex-start;
+      align-items: flex-start;
+      gap: 40px 20px;
+      @include ProductCard();
+    }
+  }
+}

@@ -1,0 +1,344 @@
+@use '../mix.scss' as *;
+
+.login-page,
+.register-page {
+  width: 100%;
+  position: relative;
+  @include Header();
+  padding: 40px;
+  .login,
+  .register {
+    width: 100%;
+    @include flexStart();
+    max-width: 1360px;
+    margin: 200px auto auto auto;
+    .title-content {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      h1 {
+        color: #1c1c1c;
+        font-weight: 500;
+        font-size: 40px;
+        text-align: left;
+      }
+      img {
+        transform: rotateY(180deg);
+      }
+    }
+    .sign-content,
+    .register-content {
+      margin-top: 90px;
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 50px;
+      .left {
+        width: 100%;
+        max-width: 555px;
+        @include flexStart();
+        gap: 40px;
+        .top-title {
+          width: 100%;
+          max-width: 555px;
+          @include flexStart();
+          gap: 20px;
+          h2 {
+            color: #1c1c1c;
+            font-weight: 500;
+            font-size: 22px;
+            text-align: left;
+          }
+          p {
+            color: #bcbcbc;
+            font-weight: 400;
+            font-size: 16px;
+            text-align: left;
+          }
+        }
+        .inputs {
+          width: 100%;
+          @include flexStart();
+          gap: 30px;
+          .input-field {
+            width: 100%;
+            @include flexStart();
+            gap: 12px;
+            label {
+              color: #000000;
+              font-weight: 400;
+              font-size: 14px;
+              text-align: left;
+            }
+            input {
+              width: 100%;
+              border: 1px solid #dfdfdf;
+              border-radius: 5px;
+              padding: 10px;
+              cursor: pointer;
+              transition: 100ms ease;
+              &:focus {
+                cursor: default;
+                border: 1px solid $hoverColor;
+              }
+            }
+            .forgot-password-link {
+              margin-top: 4px;
+              color: #ec6724;
+              font-weight: 400;
+              font-size: 14px;
+              text-align: left;
+            }
+          }
+        }
+        .inputs-fields {
+          width: 100%;
+          @include flexStart();
+          gap: 20px;
+          .input-field-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            justify-items: flex-start;
+            align-items: flex-start;
+            gap: 28px;
+            width: 100%;
+            .input-field {
+              @include flexStart();
+              gap: 12px;
+              width: 100%;
+              label {
+                color: #000000;
+                font-weight: 400;
+                font-size: 14px;
+                text-align: left;
+              }
+              input {
+                width: 100%;
+                outline: none;
+                border: 1px solid #dfdfdf;
+                border-radius: 5px;
+                padding: 10px 10px;
+                cursor: pointer;
+                transition: 150ms ease;
+                &:focus {
+                  cursor: default;
+                  border: 1px solid #ec6724;
+                }
+              }
+            }
+          }
+
+          .input-field-flex {
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            flex-direction: column;
+
+            .input-field {
+              @include flexStart();
+              gap: 12px;
+              width: 100%;
+              label {
+                color: #000000;
+                font-weight: 400;
+                font-size: 14px;
+                text-align: left;
+              }
+              input,
+              select,
+              textarea {
+                width: 100%;
+                outline: none;
+                border: 1px solid #dfdfdf;
+                border-radius: 5px;
+                padding: 10px 10px;
+                cursor: pointer;
+                transition: 150ms ease;
+                &:focus {
+                  cursor: default;
+                  border: 1px solid #ec6724;
+                }
+                &::placeholder {
+                  color: #d6cdcd;
+                  font-size: 14px;
+                  font-weight: 400;
+                }
+              }
+              select {
+                appearance: none;
+                color: #a7a7a7 !important;
+                background-image: url('/selectdown.svg');
+                background-repeat: no-repeat;
+                background-size: 24px;
+                background-position: 98%;
+              }
+              textarea {
+                height: 126px;
+                resize: none;
+                &::placeholder {
+                  color: #d6cdcd;
+                  font-size: 14px;
+                  font-weight: 400;
+                }
+              }
+              .link-main {
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 4px;
+                p {
+                    color: #C0C0C0;
+                    font-weight: 400;
+                    font-size: 14px;
+                    text-align: left;
+                }
+                .link {
+                    color: #EC6724;
+                    font-weight: 400;
+                    font-size: 14px;
+                    cursor: pointer;
+                    &:hover {
+                        color: black;
+                        text-decoration: underline;
+                    }
+                }
+
+              }
+            }
+          }
+        }
+        .submit-buttons {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          gap: 20px;
+          button {
+            max-width: 210px;
+            width: 100%;
+            cursor: pointer;
+            transition: 100ms ease;
+            padding: 12px 0;
+            border-radius: 5px;
+            border: 1px solid transparent;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 16px;
+            text-align: center;
+            @include click();
+
+            &:nth-child(1) {
+              background: #ec6724;
+              &:hover {
+                background-color: transparent;
+                border: 1px solid $hoverColor;
+                color: $hoverColor;
+              }
+            }
+
+            &:nth-child(2) {
+              color: #ec6724;
+              background: #ffffff;
+              box-shadow: 2px 2px 4px 0px #e7e7e740;
+              box-shadow: 2px 1px 4px 0px #f2f2f240 inset;
+              &:hover {
+                background-color: $hoverColor;
+                color: white;
+                border: 1px solid white;
+              }
+            }
+          }
+        }
+      }
+      .accordion {
+        max-width: 555px;
+        width: 100%;
+        @include flexStart();
+        gap: 36px;
+        h3 {
+          color: #1c1c1c;
+          font-weight: 500;
+          font-size: 22px;
+          text-align: left;
+        }
+        .accordion-container {
+          width: 100%;
+          padding: 40px 30px;
+          background: #f6f6f6;
+          border-radius: 5px;
+          @include flexStart();
+          gap: 30px;
+
+          .accord-item {
+            width: 100%;
+            @include flexStart();
+            gap: 10px;
+            .head-accord {
+              padding: 12px 10px;
+              display: flex;
+              align-items: center;
+              justify-content: flex-start;
+              gap: 16px;
+              user-select: none;
+              cursor: pointer;
+              transition: 100ms ease;
+              @include click();
+              border: 1px solid transparent;
+              h3 {
+                color: #1c1c1c;
+                font-weight: 400;
+                font-size: 18px;
+                text-align: left;
+                letter-spacing: -0.1px;
+              }
+              .icon {
+                color: #1c1c1c;
+                font-size: 21px;
+              }
+              &:hover {
+                border: 1px solid #ff550034;
+              }
+              &.active-head {
+                border: 1px solid $hoverColor;
+                cursor: default;
+              }
+            }
+            .content {
+              width: 100%;
+              padding-left: 50px;
+              @include flexStart();
+              gap: 20px;
+              p {
+                color: #939393;
+                font-weight: 400;
+                font-size: 16px;
+                text-align: left;
+                line-height: 24px;
+              }
+              .registration-form-button {
+                background-color: #ec6724;
+                border-radius: 5px;
+                max-width: 210px;
+                width: 100%;
+                text-align: center;
+                @include flex();
+                transition: 100ms ease;
+                padding: 12px 0;
+                color: #ffffff;
+                font-weight: 600;
+                font-size: 16px;
+                cursor: pointer;
+                &:hover {
+                  background-color: #ffa97e;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

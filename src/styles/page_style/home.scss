@@ -1,0 +1,582 @@
+@use '../mix.scss' as *;
+
+.home {
+  @include flexStart();
+  width: 100%;
+  .hero-wrapper {
+    width: 100%;
+    background-color: transparent;
+    position: relative;
+    .hero {
+      width: 100%;
+      background-color: transparent;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      .swiper {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        z-index: 9;
+        .swiper-pagination {
+          left: 120px;
+          bottom: 80px;
+          position: absolute;
+          z-index: 1000;
+        }
+        .swiper-pagination-bullet {
+          z-index: 100;
+          background-color: #b8bcc3b9;
+          min-width: 36px;
+          width: 36px;
+          height: 4px;
+          border-radius: 16px;
+        }
+        .swiper-pagination-bullet-active {
+          min-width: 36px;
+          z-index: 100;
+          width: 36px;
+          height: 4px;
+          border-radius: 16px;
+          background-color: white;
+        }
+        .swiper-slide {
+          height: 700px;
+          background-color: transparent;
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 9;
+          .length-c {
+            position: absolute;
+            z-index: 10;
+            color: #ffffff;
+            font-weight: 400;
+            font-size: 16px;
+            left: 120px;
+            bottom: 20px;
+          }
+          img,video {
+            z-index: 8;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+          .text-wrapper {
+            z-index: 10;
+            top: 150px;
+            position: absolute;
+            background-color: transparent;
+            width: 100%;
+            height: auto;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 1360px;
+            margin: 0 auto;
+            h1 {
+              color: #ffffff;
+              font-weight: bold;
+              font-size: 70px;
+              line-height: 88px;
+              text-align: left;
+              max-width: 900px;
+              width: 100%;
+              @include grotesk();
+            }
+            p {
+              color: #ffffffcc;
+              font-weight: 600;
+              font-size: 16px;
+              line-height: 24px;
+              text-align: left;
+              max-width: 1200px;
+              width: 100%;
+            }
+          }
+          &::after {
+            inset: 0;
+            z-index: 9;
+            content: '';
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            background: #0000004d;
+          }
+        }
+      }
+      @include Header();
+      .scroll-button {
+        position: absolute;
+        z-index: 100;
+        bottom: 100px;
+        right: 40px;
+        z-index: 100000;
+        min-width: 50px;
+        width: 50px;
+        min-height: 50px;
+        height: 50px;
+        @include flex();
+        border-radius: 100px;
+        overflow: hidden;
+        background: rgba(217, 217, 217, 0.39);
+        outline: none;
+        border: none;
+        cursor: pointer;
+        transition: 150ms ease;
+        -webkit-backdrop-filter: blur(1px);
+        backdrop-filter: blur(1px);
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: scale-down;
+        }
+        &:hover {
+          background-color: rgb(255, 103, 47);
+        }
+        @include click();
+      }
+    }
+  }
+
+  .carousel-bottom-partners-wrapper {
+    transform: translateY(-36px);
+    height: calc(156px - 36px);
+    width: 100%;
+    z-index: unset;
+    position: relative;
+    background-color: transparent;
+    z-index: 10;
+
+    .carousel-bottom-partners {
+      max-width: 1360px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      .button-custom {
+        width: calc(100% - 10px);
+        top: 50%;
+        position: absolute;
+        z-index: 100;
+        left: 5px;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        button {
+          pointer-events: all;
+          outline: none;
+          border: none;
+          cursor: pointer;
+          transition: 100ms ease;
+          @include click();
+          background: #d1d1d19a;
+          border-radius: 100px;
+          @include flex();
+          min-width: 30px;
+          width: 30px;
+          height: 30px;
+          min-height: 30px;
+          &:nth-child(1) {
+            right: 40px;
+          }
+          &:nth-child(2) {
+            left: 40px;
+          }
+        }
+      }
+      .swiper {
+        width: 100%;
+        height: 100%;
+        @include flex();
+        .swiper-slide {
+          height: calc(156px - 36px);
+          border-radius: 10px;
+          padding: 30px 20px;
+          background: #ffffff;
+          box-shadow: 2px 2px 4px 1px #e3e3e340;
+          @include flex();
+          overflow: hidden;
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+          }
+        }
+      }
+    }
+  }
+
+  .popular-products-wrapper {
+    width: 100%;
+    padding: 0 40px;
+    margin-top: 70px;
+    .popular-products {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      @include flexStart();
+      .top-title {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        .left {
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          position: relative;
+          .back {
+            position: relative;
+            z-index: 0;
+            width: auto;
+            height: auto;
+          }
+          h2 {
+            position: absolute;
+            text-wrap: nowrap;
+            left: 24px;
+            top: 24px;
+            color: #1d1d1d;
+            font-weight: 700;
+            font-size: 36px;
+            font-family: 'Goldman', sans-serif;
+          }
+        }
+      }
+      .carousel-products {
+        width: 100%;
+        background-color: transparent;
+        margin-top: 70px;
+        @include flexStart();
+        gap: 30px;
+        .top-carousel {
+          width: 100%;
+          height: auto;
+          @include flex();
+          .swiper {
+            width: 100%;
+            height: 100%;
+            .swiper-slide {
+              height: 100%;
+              @include flex();
+              @include ProductCard();
+            }
+          }
+        }
+        .custom-swiper-buttons {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          gap: 20px;
+          button {
+            min-width: 26px;
+            width: 26px;
+            outline: none;
+            height: 26px;
+            min-height: 26px;
+            @include flex();
+            overflow: hidden;
+            padding: 6px;
+            cursor: pointer;
+            background: #ffffff;
+            border-radius: 5px;
+            box-shadow: 2px 2px 4px 0px #c2c2c230;
+            @include click();
+            &:hover {
+              transform: scale(1.05);
+              background-color: #ec67202f;
+            }
+            img {
+              width: 100%;
+              height: 100%;
+              object-fit: contain;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .banner-wrapper {
+    width: 100%;
+    margin-top: 100px;
+    height: 182px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 72px 190px 72px 40px;
+    .banner {
+      width: 100%;
+      height: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      .logo-text {
+        color: #ff0004;
+        text-transform: uppercase;
+        font-weight: 700;
+        font-size: 40px;
+        line-height: 40px;
+        text-align: right;
+        font-family: 'Goldman', sans-serif;
+      }
+    }
+  }
+
+  .services-wrapper {
+    width: 100%;
+    margin: 100px 0;
+    padding: 40px;
+    .services {
+      width: 100%;
+      @include flexStart();
+      max-width: 1360px;
+      margin: 0 auto;
+      position: relative;
+      .swiper {
+        width: 100%;
+        height: 100%;
+        .swiper-slide {
+          height: 100%;
+          @include ServicesCard();
+          transition: 300ms ease-in-out !important;
+
+          &:nth-child(3n + 1) {
+            &:hover {
+              transform: translateX(5px);
+            }
+          }
+          &:nth-child(3n + 2) {
+            &:hover {
+              transform: translateX(-10px);
+            }
+          }
+          &:nth-child(3n + 3) {
+            &:hover {
+              transform: translateX(15px);
+            }
+          }
+        }
+      }
+      .custom-buttons {
+        pointer-events: none;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        top: 50%;
+        position: absolute;
+        z-index: 10;
+        button {
+          pointer-events: all;
+          min-width: 30px;
+          width: 30px;
+          height: 30px;
+          min-height: 30px;
+          cursor: pointer;
+          @include click();
+          background: #7070706b;
+          border-radius: 100px;
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: scale-down;
+          }
+          &:hover {
+            transform: scale(1.1);
+          }
+          &:nth-child(1) {
+            position: relative;
+            right: 35px;
+          }
+          &:nth-child(2) {
+            position: relative;
+            left: 35px;
+          }
+        }
+      }
+    }
+  }
+
+  .solutions-wrapper {
+    width: 100%;
+    height: 750px;
+    padding: 126px 40px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+
+    .solutions {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      flex-direction: column;
+      gap: 30px;
+      .main-text {
+        z-index: 11;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 70px;
+        line-height: 92px;
+        letter-spacing: -0.2px;
+        text-align: left;
+        width: 100%;
+        max-width: 670px;
+        font-family: 'Galano Grotesque Alt', sans-serif;
+        @include overflowText();
+        -webkit-line-clamp: 4;
+        line-clamp: 4;
+      }
+      p {
+        z-index: 11;
+        color: #ffffff;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        text-align: justify;
+        letter-spacing: -0.2px;
+        margin-top: 2px;
+        max-width: 670px;
+        width: 100%;
+        @include overflowText();
+        -webkit-line-clamp: 5;
+        line-clamp: 5;
+      }
+      .button-area {
+        max-width: 670px;
+        width: 100%;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        z-index: 11;
+      }
+    }
+
+    &::after {
+      content: '';
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      z-index: 1;
+      background: #00000029;
+      top: 0;
+      left: 0;
+    }
+  }
+
+  .snippet-wrapper {
+    width: 100%;
+    margin-top: 100px;
+    padding: 0 70px;
+    .snippets {
+      width: 100%;
+      max-width: 1298px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      justify-items: center;
+      align-items: center;
+      gap: 98px;
+      .snippet-item {
+        width: 100%;
+        height: auto;
+        @include flex();
+        gap: 24px;
+        flex-direction: column;
+
+        .logo {
+          min-width: 80px;
+          width: 80px;
+          min-height: 80px;
+          height: 80px;
+          @include flex();
+          overflow: hidden;
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+          }
+        }
+        h3 {
+          max-width: 270px;
+          width: 100%;
+          text-align: center;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+          color: #1c1c1c;
+          font-weight: 500;
+          line-height: 24px;
+          font-size: 16px;
+          text-align: center;
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 1450px) {
+  .home .hero-wrapper .hero .swiper .swiper-slide .text-wrapper {
+    padding: 0 40px;
+  }
+  .home .hero-wrapper .hero .swiper .swiper-slide .text-wrapper h1 {
+    font-size: 48px !important;
+    line-height: normal !important;
+  }
+}
+@media only screen and (max-width: 1360px) {
+  .home .hero-wrapper .hero .swiper .swiper-slide .text-wrapper {
+    padding: 0 40px;
+  }
+  .home .hero-wrapper .hero .swiper .swiper-slide .text-wrapper h1 {
+    font-size: 36px !important;
+    line-height: normal !important;
+  }
+}
+
+@media only screen and (max-width: 968px) {
+  .home .hero-wrapper .hero .swiper .swiper-slide .text-wrapper {
+    top: 60px !important;
+    padding: 0 16px;
+  }
+  .home .hero-wrapper .hero .swiper .swiper-slide .text-wrapper h1 {
+    font-size: 21px !important;
+    line-height: normal !important;
+  }
+  .home .hero-wrapper .hero .swiper .swiper-slide .text-wrapper p {
+    font-size: 14px;
+    line-height: normal;
+  }
+  .home .hero-wrapper {
+    height: 400px !important;
+  }
+  .home .hero-wrapper .hero {
+    height: 100%;
+  }
+}
+
+@media only screen and (max-width: 768px){
+  .home .hero-wrapper .hero .swiper .swiper-slide{
+    height: 400px;
+  }
+  .home .hero-wrapper .hero .swiper .swiper-pagination{
+    bottom: 55px;
+  }
+}
